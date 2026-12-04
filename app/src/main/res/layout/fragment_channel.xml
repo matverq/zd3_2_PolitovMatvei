@@ -7,30 +7,76 @@
              android:background="#000000">
 
              <LinearLayout
-                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
-                     android:orientation="horizontal"
-                     android:layout_marginBottom="20dp">
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal"
+                      android:layout_marginBottom="16dp">
 
-                     <EditText
-                         android:id="@+id/etSearch"
-                         android:layout_width="0dp"
-                         android:layout_height="wrap_content"
-                         android:layout_weight="1"
-                         android:hint="Поиск фильма..."
-                         android:textColor="#FFFFFF"
-                         android:textColorHint="#888888" />
+                      <EditText
+                          android:id="@+id/etSearch"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_weight="1"
+                          android:hint="Поиск фильма..."
+                          android:textColor="#FFFFFF"
+                          android:textColorHint="#888888" />
 
-                     <Button
-                         android:id="@+id/btnSearch"
-                         android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"
-                         android:text="Найти" />
-                 </LinearLayout>
+                      <Button
+                          android:id="@+id/btnSearch"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="Найти"/>
+                  </LinearLayout>
 
-                 <androidx.recyclerview.widget.RecyclerView
-                     android:id="@+id/recyclerView"
-                     android:layout_width="match_parent"
-                     android:layout_height="match_parent" />
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal"
+                      android:layout_marginBottom="20dp"
+                      android:gravity="start">
+
+                      <Button
+                          android:id="@+id/btnChAction"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginEnd="12dp"
+                          android:paddingStart="24dp"
+                          android:paddingEnd="24dp"
+                          android:background="@drawable/btn_bg"
+                          android:text="Action"
+                          android:textColor="#FFFFFF"
+                          android:textStyle="bold"
+                          android:focusable="true"/>
+
+                      <Button
+                          android:id="@+id/btnChComedy"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:layout_marginEnd="12dp"
+                          android:paddingStart="24dp"
+                          android:paddingEnd="24dp"
+                          android:background="@drawable/btn_bg"
+                          android:text="Comedy"
+                          android:textColor="#FFFFFF"
+                          android:textStyle="bold"
+                          android:focusable="true"/>
+
+                      <Button
+                          android:id="@+id/btnChSpace"
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:paddingStart="24dp"
+                          android:paddingEnd="24dp"
+                          android:background="@drawable/btn_bg"
+                          android:text="Space"
+                          android:textColor="#FFFFFF"
+                          android:textStyle="bold"
+                          android:focusable="true"/>
+                  </LinearLayout>
+
+                  <androidx.recyclerview.widget.RecyclerView
+                      android:id="@+id/recyclerView"
+                      android:layout_width="match_parent"
+                      android:layout_height="match_parent" />
 
 </LinearLayout>
