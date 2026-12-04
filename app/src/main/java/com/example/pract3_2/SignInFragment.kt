@@ -15,7 +15,7 @@ class SignInFragment : Fragment(R.layout.fragment_sign_in) {
 
         btnLogin.setOnClickListener {
             if (email.text.toString().isNotEmpty() && password.text.toString().isNotEmpty()) {
-                (activity as MainActivity).switchFragment(MenuFragment())
+                (activity as MainActivity).switchFragment(ChannelFragment())
             } else {
                 val alert = AlertDialog.Builder(requireContext())
                     .setTitle("Error")
