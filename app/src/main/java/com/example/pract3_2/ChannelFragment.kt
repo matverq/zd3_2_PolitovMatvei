@@ -28,6 +28,10 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
         val etSearch = view.findViewById<EditText>(R.id.etSearch)
         val btnSearch = view.findViewById<Button>(R.id.btnSearch)
 
+        val btnAction = view.findViewById<Button>(R.id.btnChAction)
+        val btnComedy = view.findViewById<Button>(R.id.btnChComedy)
+        val btnSpace = view.findViewById<Button>(R.id.btnChSpace)
+
         rv.layoutManager = GridLayoutManager(requireContext(), 3)
 
         adapter = MovieAdapter(movies) { imdbID ->
@@ -38,12 +42,25 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
         }
         rv.adapter = adapter
 
-        val genre = arguments?.getString("genre") ?: "Action"
-        loadMovies(genre)
+        btnAction.setOnClickListener {
+            etSearch.setText("")
+            loadMovies("Action")
+        }
+        btnComedy.setOnClickListener {
+            etSearch.setText("")
+            loadMovies("Comedy")
+        }
+        btnSpace.setOnClickListener {
+            etSearch.setText("")
+            loadMovies("Space")
+        }
 
         btnSearch.setOnClickListener {
-            if (etSearch.text.toString().isNotEmpty()) {
-                loadMovies(etSearch.text.toString())
+            val query = etSearch.text.toString()
+            if (query.isNotEmpty()) {
+                loadMovies(query)
+            } else {
+                Toast.makeText(context, "Введите название фильма", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -62,6 +79,8 @@ class ChannelFragment : Fragment(R.layout.fragment_channel) {
                 }
                 adapter.notifyDataSetChanged()
             } catch (e: Exception) {
+                movies.clear()
+                adapter.notifyDataSetChanged()
                 Toast.makeText(context, "Ничего не найдено", Toast.LENGTH_SHORT).show()
             }
         }, { error -> error.printStackTrace() }))
